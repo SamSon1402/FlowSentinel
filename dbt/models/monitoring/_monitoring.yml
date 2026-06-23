@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: meta
+    database: mediaperf-rat-prod
+    schema: meta
+    tables:
+      - name: load_audit
+        description: One row per load job; the heartbeat freshness is measured from.
+        loaded_at_field: loaded_at
+        freshness:
+          warn_after: {count: 1, period: hour}
+          error_after: {count: 3, period: hour}
+      - name: source_sla
+      - name: dbt_test_summary
+
+models:
+  - name: source_health
+    description: Per-source state consumed by the FlowSentinel runner.
+    columns:
+      - name: source
+        tests: [not_null, unique]
+      - name: age_minutes
+        tests: [not_null]
+      - name: error_after_min
+        tests: [not_null]

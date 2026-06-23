@@ -1,0 +1,14 @@
+name: flowsentinel
+version: "1.0.0"
+config-version: 2
+profile: flowsentinel
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  flowsentinel:
+    monitoring:
+      +materialized: table
+      +schema: monitoring
